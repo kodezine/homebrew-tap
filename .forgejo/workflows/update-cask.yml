@@ -30,35 +30,32 @@ jobs:
       image: debian:bookworm-slim
     steps:
       - name: Tooling
-        run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
+        run: apt-get update -qq && apt-get install -y --no-install-recommends git curl ca-certificates
 
       - name: Clone (token auth; container has no checkout action)
         run: |
           git clone --depth 1 \
             "https://x-access-token:${{ github.token }}@git.kodezine.com/${{ github.repository }}.git" repo
 
+      - name: Test cask updater
+        working-directory: repo
+        run: bash .forgejo/scripts/test-prepare-cask.sh
+
       - name: Bump cask + push to main
         working-directory: repo
         env:
           CASK: ${{ inputs.cask }}
+          VERSION: ${{ inputs.version }}
+          SHA256: ${{ inputs.sha256 }}
+          URL: ${{ inputs.url }}
         run: |
-          # Guard: only plain tokens, and the cask file must already exist
-          # (new casks are added by PR, not by this bump job).
-          case "$CASK" in
-            ''|*[!a-z0-9-]*) echo "invalid cask token: '$CASK'"; exit 1;;
-          esac
+          bash .forgejo/scripts/prepare-cask.sh "$CASK" "$VERSION" "$SHA256" "$URL"
           FILE="Casks/${CASK}.rb"
-          [ -f "$FILE" ] || { echo "no such cask: $FILE"; exit 1; }
-          sed -i \
-            -e "s|version \".*\"|version \"${{ inputs.version }}\"|" \
-            -e "s|sha256 \".*\"|sha256 \"${{ inputs.sha256 }}\"|" \
-            -e "s|url \".*\"|url \"${{ inputs.url }}\"|" \
-            "$FILE"
           if git diff --quiet -- "$FILE"; then
-            echo "$CASK already at v${{ inputs.version }}; nothing to do."
+            echo "$CASK already at v${VERSION}; nothing to do."
             exit 0
           fi
           git config user.email "ci@kodezine.com"
           git config user.name "kodezine tap CI"
-          git commit -am "chore: bump ${CASK} to v${{ inputs.version }}"
+          git commit -am "chore: bump ${CASK} to v${VERSION}"
           git push origin HEAD:main

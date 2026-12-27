@@ -5,7 +5,8 @@ cask per product:
 
 ```sh
 brew tap kodezine/tap
-brew install --cask rustycan      # CANopen viewer (GUI)
+brew install --cask rustycan        # CANopen viewer (GUI)
+brew install --cask rustycan-studio # Browser-based Studio Preview
 ```
 
 or fully qualified, without a separate `brew tap`:
@@ -13,6 +14,8 @@ or fully qualified, without a separate `brew tap`:
 ```sh
 brew install --cask kodezine/tap/rustycan
 ```
+
+The `rustycan-demo` cask is disabled until the stable Demo release is published.
 
 Downloads are served from <https://kodezine.com/downloads/> and signed with
 [minisign](https://jedisct1.github.io/minisign/); verify against the Kodezine
