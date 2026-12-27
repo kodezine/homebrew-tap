@@ -30,7 +30,7 @@ jobs:
       image: debian:bookworm-slim
     steps:
       - name: Tooling
-        run: apt-get update -qq && apt-get install -y --no-install-recommends git curl ca-certificates
+        run: apt-get update -qq && apt-get install -y --no-install-recommends git ca-certificates
 
       - name: Clone (token auth; container has no checkout action)
         run: |
