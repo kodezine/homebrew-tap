@@ -6,7 +6,6 @@ cask per product:
 ```sh
 brew tap kodezine/tap
 brew install --cask rustycan        # CANopen viewer (GUI)
-brew install --cask rustycan-studio # Browser-based Studio Preview
 ```
 
 or fully qualified, without a separate `brew tap`:
