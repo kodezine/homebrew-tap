@@ -1,8 +1,8 @@
 cask "rustycan" do
-  version "1.0.0"
-  sha256 "e12943f1efc898118dd3e2f662f6d9ab739f664fbb594339cd71c9b0cc2a2922"
+  version "1.1.0"
+  sha256 "90c550872beb8b4e37d77b4e20203ec170b2ff345a765f3da88ddbb22d8ce7c6"
 
-  url "https://kodezine.com/downloads/v1.0.0/rustycan-v1.0.0-aarch64-apple-darwin.dmg"
+  url "https://kodezine.com/downloads/v1.1.0/rustycan-v1.1.0-aarch64-apple-darwin.dmg"
   name "RustyCAN"
   desc "CANopen viewer: log and analyze SDO/PDO/NMT events"
   homepage "https://kodezine.com/software/rustycan.html"
